@@ -18,8 +18,8 @@ include /usr/share/dpkg/architecture.mk
 PYVERS	= $(shell pyversions -vs)
 export PYTHONPATH:=/usr/lib/python2.7/plat-$(DEB_HOST_MULTIARCH)$(if $(PYTHONPATH),:$(PYTHONPATH))
 
-p_tk	= python-tk
-p_gdbm	= python-gdbm
+p_tk	= python2-tk
+p_gdbm	= python2-gdbm
 d_tk	= debian/$(p_tk)
 d_gdbm	= debian/$(p_gdbm)
 
@@ -94,12 +94,12 @@ binary-arch: build install
 	  mkdir -p debian/$$p/usr/share/lintian/overrides; \
 	  cp debian/$$p.overrides debian/$$p/usr/share/lintian/overrides/$$p; \
 	done
-	dh_installdocs -p$(p_gdbm) debian/README.Debian
-	dh_installdocs -p$(p_tk) debian/README.Tk
-	rm -rf $(d_gdbm)-dbg/usr/share/doc/$(p_gdbm)-dbg
-	ln -s $(p_gdbm) $(d_gdbm)-dbg/usr/share/doc/$(p_gdbm)-dbg
-	rm -rf $(d_tk)-dbg/usr/share/doc/$(p_tk)-dbg
-	ln -s $(p_tk) $(d_tk)-dbg/usr/share/doc/$(p_tk)-dbg
+#	dh_installdocs -p$(p_gdbm) debian/README.Debian
+#	dh_installdocs -p$(p_tk) debian/README.Tk
+#	rm -rf $(d_gdbm)-dbg/usr/share/doc/$(p_gdbm)-dbg
+#	ln -s $(p_gdbm) $(d_gdbm)-dbg/usr/share/doc/$(p_gdbm)-dbg
+#	rm -rf $(d_tk)-dbg/usr/share/doc/$(p_tk)-dbg
+#	ln -s $(p_tk) $(d_tk)-dbg/usr/share/doc/$(p_tk)-dbg
 	dh_strip -p$(p_gdbm) --dbg-package=$(p_gdbm)-dbg
 	dh_strip -p$(p_tk) --dbg-package=$(p_tk)-dbg
 	( \
@@ -108,7 +108,7 @@ binary-arch: build install
 	  echo 'python:Versions=2.7'; \
 	) >> debian/$(p_gdbm).substvars
 	( \
-	  echo 'python:Depends=python2-dbg (>= 2.7), python2-dbg (<< 2.8)'; \
+	  echo 'python:Depends=python2.7-dbg (>= 2.7), python2.7-dbg (<< 2.8)'; \
 	  echo 'python:Provides=python2.7-gdbm-dbg'; \
 	  echo 'python:Versions=2.7'; \
 	) >> debian/$(p_gdbm)-dbg.substvars
@@ -118,7 +118,7 @@ binary-arch: build install
 	  echo 'python:Versions=2.7'; \
 	) >> debian/$(p_tk).substvars
 	( \
-	  echo 'python:Depends=python2-dbg (>= 2.7), python2-dbg (<< 2.8)'; \
+	  echo 'python:Depends=python2.7-dbg (>= 2.7), python2.7-dbg (<< 2.8)'; \
 	  echo 'python:Provides=python2.7-tk-dbg'; \
 	  echo 'python:Versions=2.7'; \
 	) >> debian/$(p_tk)-dbg.substvars
