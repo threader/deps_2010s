@@ -1,4 +1,4 @@
-Source: pywcairo
+Source: py2cairo
 Section: python
 Priority: optional
 Maintainer: Debian Python Modules Team <python-modules-team@lists.alioth.debian.org>
