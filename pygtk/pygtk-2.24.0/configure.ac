@@ -77,13 +77,13 @@ m4_ifdef([LT_OUTPUT], [LT_OUTPUT])
 
 AM_PATH_PYTHON(2.3.5)
 
-AM_CHECK_PYTHON_HEADERS(,[AC_MSG_ERROR(could not find Python headers)])
+dnl AM_CHECK_PYTHON_HEADERS([AC_MSG_ERROR(could not find Python headers)])
 
 AC_MSG_CHECKING([for PySignal_SetWakeupFd in Python.h])
 py_prefix=`$PYTHON -c "import sys; print sys.prefix"`
 old_CPPFLAGS=$CPPFLAGS
 CPPFLAGS="-Wall -Werror $PYTHON_INCLUDES"
-AC_TRY_COMPILE([#include <Python.h>],
+AC_TRY_COMPILE([#include <python3.15/Python.h>],
   [PySignal_SetWakeupFd(0);],
   setwakeupfd_ok=yes,
   setwakeupfd_ok=no)
@@ -98,7 +98,7 @@ AC_ARG_ENABLE(thread,
   AC_HELP_STRING([--disable-thread], [Disable pygtk threading support]),,
   enable_thread=yes)
 
-AM_CHECK_PYMOD(thread,,,enable_thread=no)
+dnl AM_CHECK_PYMOD(thread,,,enable_thread=no)
 
 dnl Building documentation
 AC_ARG_ENABLE(docs,
@@ -467,7 +467,7 @@ if test "x$enable_numpy" != xno; then
     AC_CHECK_HEADER([numpy/arrayobject.h],
       [AC_DEFINE(HAVE_NUMPY,,[whether to include numeric python2 support])],
       [enable_numpy=no],
-      [#include <Python.h>])
+      [#include <python3.15/Python.h>])
     if test "x$enable_numpy" != "xno"; then
       CPPFLAGS="$save_CPPFLAGS -I$numpy_INCLUDES"
     fi

@@ -24,7 +24,7 @@
 #endif
 
 #include "pygtkcellrenderer.h"
-#include <Python.h>
+#include <python2.7/Python.h>
 #include "pygtk-private.h"
 
 /* define this to print out debug messages */

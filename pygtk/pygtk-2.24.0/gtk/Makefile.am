@@ -276,8 +276,8 @@ gtkunixprint.c:						\
 gtkunixprint_la_CFLAGS = $(PYCAIRO_CFLAGS) $(GTKUNIXPRINT_CFLAGS)
 gtkunixprint_la_LIBADD = $(GTKUNIXPRINT_LIBS)
 gtkunixprint_la_LDFLAGS = $(common_ldflags) -export-symbols-regex initgtkunixprint
-gtkunixprint_la_SOURCES = gtkunixprintmodule.c
-nodist_gtkunixprint_la_SOURCES = gtkunixprint.c
+gtkunixprint_la_SOURCES = gtk/gtkunixprintmodule.c
+nodist_gtkunixprint_la_SOURCES = gtk/gtkunixprint.c
 if BUILD_GTKUNIXPRINT
 pkgpyexec_LTLIBRARIES = gtkunixprint.la
 defs_DATA += $(GTKUNIXPRINT_DEFS) $(GTKUNIXPRINT_TYPES_DEFS)

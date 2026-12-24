@@ -4,7 +4,7 @@
 
 #define NO_IMPORT_PYGOBJECT
 #include <pygobject.h>
-#include <Python.h>
+#include <python2.7/Python.h>
 #include <gtk/gtk.h>
 
 struct _PyGtk_FunctionStruct {

@@ -22,7 +22,7 @@
 #ifdef HAVE_CONFIG_H
 #  include "config.h"
 #endif
-#include <Python.h>
+#include <python2.7/Python.h>
 #include <pygobject.h>
 
 #include <pango/pango-font.h>

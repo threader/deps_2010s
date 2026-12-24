@@ -23,7 +23,7 @@
 #  include "config.h"
 #endif
 
-#include <Python.h>
+#include <python2.7/Python.h>
 #include <pygobject.h>
 #include "pygtk.h"
 #include <glade/glade.h>
