@@ -73,7 +73,7 @@ Depends: ${python:Depends},
          python2-gtk2 (<< ${source:Version}.1~),
          libglib2.0-dev (>= 2.8),
          libgtk2.0-dev (>= 2.18.0),
-         python2-dev,
+         python2.7-dev,
          python2-gobject-2-dev (>= 2.21.3)
 Recommends: python2-gtk2-doc
 Description: GTK+ bindings: devel files
