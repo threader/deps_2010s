@@ -167,7 +167,7 @@ maybe_check = $(if $(findstring nocheck,$(DEB_BUILD_OPTIONS)),,check)
 binary-indep: build install $(maybe_check)
 	dh_testdir
 	dh_testroot
-	dh_installdocs -i
+#	dh_installdocs -i
 	dh_installexamples -i
 	find debian/python2-gtk2-doc/usr/share/doc -name '*.py[co]' -delete
 	dh_installchangelogs -i ChangeLog
@@ -185,24 +185,24 @@ binary-indep: build install $(maybe_check)
 binary-arch: build install $(maybe_check)
 	dh_testdir
 	dh_testroot
-	dh_installdocs -a
-	dh_installexamples -s
-	dh_installchangelogs ChangeLog -s
-	dh_strip -s -Npython2-gtk2-dbg --dbg-package=python2-gtk2-dbg
+#	dh_installdocs -a
+	dh_installexamples -a
+	dh_installchangelogs ChangeLog -a
+	dh_strip -a -Npython2-gtk2-dbg --dbg-package=python2-gtk2-dbg
 	rm -rf debian/python2-gtk2-dbg/usr/share/doc/python2-gtk2-dbg
 	ln -s python2-gtk2 debian/python2-gtk2-dbg/usr/share/doc/python2-gtk2-dbg
-	dh_link -s
-	dh_compress -s -X.py -X.glade
-	dh_fixperms -s
-	dh_python3 -a
+	dh_link -a
+	dh_compress -a -X.py -X.glade
+	dh_fixperms -a
+	dh_python2 -a
 	if ! dpkg-vendor --is ubuntu; then \
-		dh_numpy3 -s -ppython2-gtk2; \
+		dh_numpy3 -a -ppython2-gtk2; \
 	fi
-	dh_installdeb -s
-	dh_shlibdeps -s
-	dh_gencontrol -s
-	dh_md5sums -s
-	dh_builddeb -s
+	dh_installdeb -a
+	dh_shlibdeps -a
+	dh_gencontrol -a
+	dh_md5sums -a
+	dh_builddeb -a
 
 binary: binary-arch binary-indep
 .PHONY: patch unpatch build-indep build-arch build check install clean binary-indep binary-arch binary
