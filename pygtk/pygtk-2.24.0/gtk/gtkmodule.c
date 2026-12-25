@@ -27,7 +27,7 @@
 /* include this first, before NO_IMPORT_PYGOBJECT is defined */
 #include <pygobject.h>
 #include "pygtk-private.h"
-#include <pyerrors.h>
+#include <python2.7/pyerrors.h>
 
 #ifdef HAVE_PYCAIRO
 # include <pycairo/pycairo.h>

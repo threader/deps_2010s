@@ -23,7 +23,7 @@
 
 #include <gtk/gtk.h>
 #include "pygtk-private.h"
-#include <structmember.h>
+#include <python2.7/structmember.h>
 
 #if PY_VERSION_HEX < 0x02050000
 typedef int Py_ssize_t;

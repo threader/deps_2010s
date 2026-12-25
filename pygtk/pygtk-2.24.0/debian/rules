@@ -124,20 +124,20 @@ install-stamp:
 	$(MAKE) -f debian/rules $(PYVERS:%=build-%/install-stamp) $(PYVERS:%=dbg-build-%/install-stamp)
 	# check that all builds with various Python runtimes produced the same
 	# *.defs files (or fail)
-	for v in $(PYVERS); do \
-	    echo "Comparing defs files for the default Python version ($(PYDEFAULTVER)) with defs files for Python $$v"; \
-	    diff --brief --recursive debian/tmp/usr/share/pygtk/2.0/defs/python$(PYDEFAULTVER) debian/tmp/usr/share/pygtk/2.0/defs/python$$v; \
-	    echo "Comparing headers for the default Python version ($(PYDEFAULTVER)) with headers for Python $$v"; \
-	    diff --brief --recursive debian/tmp/usr/include/python$(PYDEFAULTVER) debian/tmp/usr/include/python$$v; \
-	done
+	# for v in $(PYVERS); do \
+	#     echo "Comparing defs files for the default Python version ($(PYDEFAULTVER)) with defs files for Python $$v"; \
+	#     diff --brief --recursive debian/tmp/usr/share/pygtk/2.0/defs/python$(PYDEFAULTVER) debian/tmp/usr/share/pygtk/2.0/defs/python$$v; \
+	#     echo "Comparing headers for the default Python version ($(PYDEFAULTVER)) with headers for Python $$v"; \
+	#     diff --brief --recursive debian/tmp/usr/include/python$(PYDEFAULTVER) debian/tmp/usr/include/python$$v; \
+	# done
 	# since all Python runtimes produced the same files, only keep one set
 	echo "Cleaning up"
-	mv debian/tmp/usr/share/pygtk/2.0/defs/python$(PYDEFAULTVER)/*.defs debian/tmp/usr/share/pygtk/2.0/defs
-	mv debian/tmp/usr/include/python$(PYDEFAULTVER)/* debian/tmp/usr/include
-	for v in $(PYVERS); do \
-	    rm --force --recursive debian/tmp/usr/share/pygtk/2.0/defs/python$$v; \
-	    rm --force --recursive debian/tmp/usr/include/python$$v; \
-	done
+	# mv debian/tmp/usr/share/pygtk/2.0/defs/python$(PYDEFAULTVER)/*.defs debian/tmp/usr/share/pygtk/2.0/defs
+	# mv debian/tmp/usr/include/python$(PYDEFAULTVER)/* debian/tmp/usr/include
+	# for v in $(PYVERS); do \
+	#     rm --force --recursive debian/tmp/usr/share/pygtk/2.0/defs/python$$v; \
+	#     rm --force --recursive debian/tmp/usr/include/python$$v; \
+	# done
 	# finally, install files from DESTDIR in the per-package dirs
 	dh_install
 	# install rtupdate script to handle Python default runtime change

@@ -1,5 +1,5 @@
 -*- mode: m4 -*-
-AC_PREREQ(2.52)
+AC_PREREQ([2.73])
 
 dnl the pygtk version number
 m4_define(pygtk_major_version, 2)
@@ -17,8 +17,7 @@ m4_define(gtkunixprint_required_version,  2.9.0)
 m4_define(pycairo_required_version,    1.0.2) dnl or 1.1.7
 m4_define(pygobject_required_version,  2.21.3)
 
-AC_INIT(pygtk, pygtk_version,
-        [http://bugzilla.gnome.org/enter_bug.cgi?product=pygtk])
+AC_INIT([pygtk],[pygtk_version],[http://bugzilla.gnome.org/enter_bug.cgi?product=pygtk])
 AC_SUBST(ACLOCAL_AMFLAGS, "-I m4 -I .")
 
 AC_DEFINE(PYGTK_MAJOR_VERSION, pygtk_major_version, [PyGtk major version])
@@ -70,8 +69,11 @@ dnl it isn't like we are using C++ or Fortran.
 dnl (copied from libglade/configure.in)
 m4_define([_LT_AC_TAGCONFIG],[])
 
-AC_LIBTOOL_WIN32_DLL
-AC_PROG_LIBTOOL
+# AC_REQUIRE(AC_CANONICAL_HOST)_LT_SET_OPTION([LT_INIT],[win32-dll])
+m4_warn([obsolete],[AC_LIBTOOL_WIN32_DLL: Remove this warning and the call to _LT_SET_OPTION when you
+put the 'win32-dll' option into LT_INIT's first parameter.])
+
+LT_INIT
 dnl when using libtool 2.x create libtool early, because it's used in configure
 m4_ifdef([LT_OUTPUT], [LT_OUTPUT])
 
@@ -83,10 +85,7 @@ AC_MSG_CHECKING([for PySignal_SetWakeupFd in Python.h])
 py_prefix=`$PYTHON -c "import sys; print sys.prefix"`
 old_CPPFLAGS=$CPPFLAGS
 CPPFLAGS="-Wall -Werror $PYTHON_INCLUDES"
-AC_TRY_COMPILE([#include <python3.15/Python.h>],
-  [PySignal_SetWakeupFd(0);],
-  setwakeupfd_ok=yes,
-  setwakeupfd_ok=no)
+AC_COMPILE_IFELSE([AC_LANG_PROGRAM([[#include <python3.15/Python.h>]], [[PySignal_SetWakeupFd(0);]])],[setwakeupfd_ok=yes],[setwakeupfd_ok=no])
 AC_MSG_RESULT($setwakeupfd_ok)
 if test "x$setwakeupfd_ok" != xno; then
   AC_DEFINE(HAVE_PYSIGNAL_SETWAKEUPFD, 1,
@@ -95,14 +94,14 @@ fi
 CPPFLAGS=$old_CPPFLAGS
 
 AC_ARG_ENABLE(thread,
-  AC_HELP_STRING([--disable-thread], [Disable pygtk threading support]),,
+  AS_HELP_STRING([--disable-thread],[Disable pygtk threading support]),,
   enable_thread=yes)
 
 dnl AM_CHECK_PYMOD(thread,,,enable_thread=no)
 
 dnl Building documentation
 AC_ARG_ENABLE(docs,
-  AC_HELP_STRING([--enable-docs], [Enable documentation building]),enable_docs=$enableval,
+  AS_HELP_STRING([--enable-docs],[Enable documentation building]),enable_docs=$enableval,
   enable_docs=no)
 if test "${enable_docs}" != no; then
   dnl Check for xsltproc
@@ -453,7 +452,7 @@ fi
 
 dnl checks to see if numpy is installed.
 AC_ARG_ENABLE(numpy,
-  AC_HELP_STRING([--disable-numpy], [Disable numeric python2 features]),,
+  AS_HELP_STRING([--disable-numpy],[Disable numeric python2 features]),,
   enable_numpy=yes)
 
 if test "x$enable_numpy" != xno; then

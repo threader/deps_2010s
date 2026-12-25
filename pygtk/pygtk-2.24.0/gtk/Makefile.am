@@ -4,14 +4,14 @@ PLATFORM_VERSION = 2.0
 
 CLEANFILES =
 EXTRA_DIST = 
-INCLUDES = \
+AM_CPPFLAGS = \
 	$(PYTHON_INCLUDES) \
 	$(PYGOBJECT_CFLAGS) \
 	-I$(srcdir)/gtk
 
 if USE_QUARTZ
 # same as in gtk+/gdk/quartz/Makefile.am
-INCLUDES += "-xobjective-c"
+AM_CPPFLAGS += "-xobjective-c"
 endif
 
 # defs files
@@ -276,8 +276,8 @@ gtkunixprint.c:						\
 gtkunixprint_la_CFLAGS = $(PYCAIRO_CFLAGS) $(GTKUNIXPRINT_CFLAGS)
 gtkunixprint_la_LIBADD = $(GTKUNIXPRINT_LIBS)
 gtkunixprint_la_LDFLAGS = $(common_ldflags) -export-symbols-regex initgtkunixprint
-gtkunixprint_la_SOURCES = gtk/gtkunixprintmodule.c
-nodist_gtkunixprint_la_SOURCES = gtk/gtkunixprint.c
+gtkunixprint_la_SOURCES = gtkunixprintmodule.c
+nodist_gtkunixprint_la_SOURCES = gtkunixprint.c
 if BUILD_GTKUNIXPRINT
 pkgpyexec_LTLIBRARIES = gtkunixprint.la
 defs_DATA += $(GTKUNIXPRINT_DEFS) $(GTKUNIXPRINT_TYPES_DEFS)
