@@ -52,26 +52,26 @@ build-%/configure-stamp: autoreconf-stamp
 	dh_testdir
 	mkdir -p build-$*
 	cd build-$* && \
-		PYTHON=/usr/bin/python$* CFLAGS="$(CFLAGS)" \
+		PYTHON=/usr/bin/python$(PYDEFAULTVER) CFLAGS="$(CFLAGS)" \
 			$(CURDIR)/configure $(configure_flags)
 	touch $@
 
 build-%/build-stamp: build-%/configure-stamp
 	dh_testdir
-	PYTHON=/usr/bin/python$* $(MAKE) -C build-$* pyexecdir=$(call py_libdir_sh, $*)
+	PYTHON=/usr/bin/python$(PYDEFAULTVER) $(MAKE) -C build-$* pyexecdir=$(call py_libdir_sh, $*)
 	touch $@
 
 dbg-build-%/configure-stamp: autoreconf-stamp
 	dh_testdir
 	mkdir -p dbg-build-$*
 	cd dbg-build-$* && \
-		PYTHON=/usr/bin/python$*-dbg CFLAGS="$(CFLAGS) -O0" \
+		PYTHON=/usr/bin/python$(PYDEFAULTVER)-dbg CFLAGS="$(CFLAGS) -O0" \
 			$(CURDIR)/configure $(configure_flags)
 	touch $@
 
 dbg-build-%/build-stamp: dbg-build-%/configure-stamp
 	dh_testdir
-	PYTHON=/usr/bin/python$*-dbg $(MAKE) -C dbg-build-$* pyexecdir=$(call py_libdir_sh, $*)
+	PYTHON=/usr/bin/python$(PYDEFAULTVER)-dbg $(MAKE) -C dbg-build-$* pyexecdir=$(call py_libdir_sh, $*)
 	touch $@
 
 build: $(PYVERS:%=build-%/build-stamp) $(PYVERS:%=dbg-build-%/build-stamp)
@@ -79,12 +79,12 @@ build-arch build-indep: build
 
 build-%/check-stamp: build-%/build-stamp
 	#dh_testdir
-	#G_HOME=/ PYTHON=/usr/bin/python$* xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" $(MAKE) -C build-$* check
+	#G_HOME=/ PYTHON=/usr/bin/python$(PYDEFAULTVER) xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" $(MAKE) -C build-$* check
 	touch $@
 
 dbg-build-%/check-stamp: dbg-build-%/build-stamp
 	#dh_testdir
-	#G_HOME=/ PYTHON=/usr/bin/python$*-dbg xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" $(MAKE) -C dbg-build-$* check
+	#G_HOME=/ PYTHON=/usr/bin/python$(PYDEFAULTVER)-dbg xvfb-run -a -s "-screen 0 1280x1024x24 -noreset" $(MAKE) -C dbg-build-$* check
 	touch $@
 
 check: $(PYVERS:%=build-%/check-stamp) $(PYVERS:%=dbg-build-%/check-stamp)
@@ -92,24 +92,24 @@ check: $(PYVERS:%=build-%/check-stamp) $(PYVERS:%=dbg-build-%/check-stamp)
 build-%/install-stamp: build-%/build-stamp
 	dh_testdir
 	dh_testroot
-	PYTHON=/usr/bin/python$* $(MAKE) -C build-$* install DESTDIR=$(CURDIR)/debian/tmp pyexecdir=$(call py_libdir_sh, $*)
+	PYTHON=/usr/bin/python$(PYDEFAULTVER) $(MAKE) -C build-$* install DESTDIR=$(CURDIR)/debian/tmp pyexecdir=$(call py_libdir_sh, $*)
 	# move installed files to a per python runtime location to allow
 	# comparison of the resulting files across runtimes or shipping
 	# multiple versions
 	# pkg-config file (this is shipped twice because of varying pyexecdir)
-	mkdir debian/tmp/usr/lib/pkgconfig/python$*
-	mv debian/tmp/usr/lib/pkgconfig/*.pc debian/tmp/usr/lib/pkgconfig/python$*
+	mkdir debian/tmp/usr/lib/pkgconfig/python$(PYDEFAULTVER)
+	mv debian/tmp/usr/lib/pkgconfig/*.pc debian/tmp/usr/lib/pkgconfig/python$(PYDEFAULTVER)
 	# defs files, should be the same whatever the build-time python runtime
-	mkdir debian/tmp/usr/share/pygtk/2.0/defs/python$*
-	mv debian/tmp/usr/share/pygtk/2.0/defs/*.defs debian/tmp/usr/share/pygtk/2.0/defs/python$*
+	mkdir debian/tmp/usr/share/pygtk/2.0/defs/python$(PYDEFAULTVER)
+	mv debian/tmp/usr/share/pygtk/2.0/defs/*.defs debian/tmp/usr/share/pygtk/2.0/defs/python$(PYDEFAULTVER)
 	# headers, should be the same whatever the build-time python runtime
-	mkdir debian/tmp/usr/include/python$*
-	mv debian/tmp/usr/include/pygtk-2.0 debian/tmp/usr/include/python$*
+	mkdir debian/tmp/usr/include/python$(PYDEFAULTVER)
+	mv debian/tmp/usr/include/pygtk-2.0 debian/tmp/usr/include/python$(PYDEFAULTVER)
 
 dbg-build-%/install-stamp: dbg-build-%/build-stamp
 	dh_testdir
 	dh_testroot
-	PYTHON=/usr/bin/python$* $(MAKE) -C dbg-build-$* install DESTDIR=$(CURDIR)/debian/python2-gtk2-dbg pyexecdir=$(call py_libdir_sh, $*)
+	PYTHON=/usr/bin/python$(PYDEFAULTVER) $(MAKE) -C dbg-build-$* install DESTDIR=$(CURDIR)/debian/python2-gtk2-dbg pyexecdir=$(call py_libdir_sh, $*)
 	find debian/python2-gtk2-dbg ! -type d ! -name '*.so' | xargs rm -f
 	find debian/python2-gtk2-dbg -depth -empty -exec rmdir {} \;
 	touch $@
@@ -143,7 +143,7 @@ install-stamp:
 	# install rtupdate script to handle Python default runtime change
 	install -d debian/python2-gtk2-dev/usr/share/python2/runtime.d
 	install debian/python2-gtk2-dev.rtupdate debian/python2-gtk2-dev/usr/share/python2/runtime.d
-	for i in $$(find debian/python-*-dbg -name '*.so'); do \
+	for i in $$(find debian/python2-*-dbg -name '*.so'); do \
 	  b=$$(basename $$i .so); \
 	  mv $$i $$(dirname $$i)/$${b}_d.so; \
 	done
@@ -175,7 +175,7 @@ binary-indep: build install $(maybe_check)
 	dh_compress -i -X.py -X.glade
 	dh_fixperms -i
 	# More permission fixing
-	grep -rlZ "^#\!.*python" debian/python2-gtk2-dev/usr | xargs -0r chmod 755
+	grep -rlZ "^#\!.*python2" debian/python2-gtk2-dev/usr | xargs -0r chmod 755
 	dh_python3 -ppython2-gtk2-doc /usr/share/pygtk
 	dh_installdeb -i
 	dh_gencontrol -i
