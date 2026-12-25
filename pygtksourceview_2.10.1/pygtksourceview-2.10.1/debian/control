@@ -11,14 +11,13 @@ Build-Depends: debhelper (>= 8),
                cdbs (>= 0.4.73),
                dh-autoreconf,
                gnome-pkg-tools (>= 0.10),
-               python-all-dev (>= 2.6.6-3~),
-               python-gobject-2-dev (>= 2.15.2),
-               python-gtk2-dev (>= 2.8.0),
+               python2-gobject-2-dev (>= 2.15.2),
+               python2-gtk2-dev (>= 2.8.0),
                libgtksourceview2.0-dev (>= 2.9.7),
                xsltproc,
                docbook-xsl,
                gtk-doc-tools (>= 1.4),
-               python-gtk2-doc
+               python2-gtk2-doc
 X-Python-Version: >= 2.6
 Standards-Version: 3.9.2
 

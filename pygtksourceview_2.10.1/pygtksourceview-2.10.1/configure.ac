@@ -1,4 +1,4 @@
-AC_PREREQ(2.52)
+AC_PREREQ([2.73])
 
 dnl the pygtksourceview version number
 m4_define(pygtksourceview_major_version, 2)
@@ -11,7 +11,7 @@ m4_define(pygobject_required_version, 2.15.2)
 m4_define(pygtk_required_version, 2.8.0)
 m4_define(gtksourceview_required_version, 2.9.7)
 
-AC_INIT([pygtksourceview], [pygtksourceview_version], [http://bugzilla.gnome.org/browse.cgi?product=gtksourceview/])
+AC_INIT([pygtksourceview],[pygtksourceview_version],[http://bugzilla.gnome.org/browse.cgi?product=gtksourceview/])
 
 AC_DEFINE(PYGTKSOURCEVIEW_MAJOR_VERSION, pygtksourceview_major_version, [PyGtksourceview major version])
 AC_DEFINE(PYGTKSOURCEVIEW_MINOR_VERSION, pygtksourceview_minor_version, [PyGtksourceview minor version])
@@ -52,8 +52,17 @@ AC_MSG_RESULT([$os_win32])
 AM_CONDITIONAL(OS_WIN32, test "$os_win32" = "yes")
 
 AC_DISABLE_STATIC
-AC_LIBTOOL_WIN32_DLL
-AC_PROG_LIBTOOL
+#AC_REQUIRE(AC_CANONICAL_HOST)_LT_SET_OPTION([LT_INIT],[win32-dll])
+m4_warn([obsolete],[AC_REQUIRE(AC_CANONICAL_HOST)_LT_SET_OPTION([LT_INIT],[win32-dll])
+m4_warn([obsolete],[AC_REQUIRE(AC_CANONICAL_HOST)_LT_SET_OPTION([LT_INIT],[win32-dll])
+m4_warn([obsolete],[AC_LIBTOOL_WIN32_DLL: Remove this warning and the call to _LT_SET_OPTION when you
+put the 'win32-dll' option into LT_INIT's first parameter.])
+: Remove this warning and the call to _LT_SET_OPTION when you
+put the 'win32-dll' option into LT_INIT's first parameter.])
+: Remove this warning and the call to _LT_SET_OPTION when you
+put the 'win32-dll' option into LT_INIT's first parameter.])
+
+LT_INIT
 
 dnl when using libtool 2.x create libtool early, because it's used in configure
 m4_ifdef([LT_OUTPUT], [LT_OUTPUT])
@@ -82,7 +91,7 @@ AC_SUBST(PYGOBJECT_PYGDOCS)
 
 dnl Building documentation
 AC_ARG_ENABLE(docs,
-  AC_HELP_STRING([--disable-docs], [Disable documentation building]),,
+  AS_HELP_STRING([--disable-docs],[Disable documentation building]),,
   enable_docs=yes)
 if test "${enable_docs}" != no; then
   dnl Check for xsltproc
