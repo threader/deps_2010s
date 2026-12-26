@@ -110,7 +110,7 @@ dbg-build-%/install-stamp: dbg-build-%/build-stamp
 	dh_testdir
 	dh_testroot
 	PYTHON=/usr/bin/python$(PYDEFAULTVER) $(MAKE) -C dbg-build-$* install DESTDIR=$(CURDIR)/debian/python2-gtk2-dbg pyexecdir=$(call py_libdir_sh, $*)
-	find debian/python2-gtk2-dbg ! -type d ! -name '*.so' | xargs rm -f
+	# find debian/python2-gtk2-dbg ! -type d ! -name '*.so' | xargs rm -f
 	find debian/python2-gtk2-dbg -depth -empty -exec rmdir {} \;
 	touch $@
 
