@@ -7,7 +7,7 @@ if ENABLE_DOCS
 SUBDIRS += docs
 endif
 
-INCLUDES = $(PYTHON_INCLUDES)
+AM_CPPFLAGS = $(PYTHON_INCLUDES)
 
 EXTRA_DIST =				\
 	gtksourceview2.defs		\
