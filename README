@@ -36,9 +36,11 @@ around.
 --- 
 
 Building pygtk-2.24 (pygtk/pygtk-2.24.0) buid cmd: 
+/usr/share/pygobject/2.0/codegen/codegen.py includes /include/Python.h
 dpkg-buildpackage -us -nc -us -ui -uc --no-sign --build=binary -j5
 
  - needs 'pycairo-py2'. (pycairo-py2):
+ln -s /share/perl5/Debian/Debhelper/Sequence/python2.pm /usr/share/perl/5.42/Debian/Debhelper/Sequence/
 If dh_python2 isnt linked to dh_python3 you'll get an error.
 Otherwise it seems to compile and build a package normally
 though this is yet to be determined. 
@@ -63,14 +65,19 @@ python*-cairo*
 python-cairo-dbg 
 python-gobject-2-dbg
 
-needs
-libatk-bridge2.0-dev (at-spi2-core)
-check-local must be removed from Makefile.in also in tests/ it appears
-----
-
-gtksourceview2-2.10.5
-depends on: 
-gobject-introspection libglib2.0-doc libgtk2.0-doc gnome-common gtk-doc-tools 
+needs libk-bridge2.0-dev (at-spi2-core) check-local must be removed from 
+Makefile.in also in tests/ it appears 
+---- 
+pygtk/pygtk-2.24.0: 
+In a confusing twist autotools (autoconf/automake/configure) requires 
+python3 now but pygtk is wired to python2 internally 
+dpkg-buildpackage -us -ui --no-sign --build=binary -j5 
+currently ends in a manual: make install and only packages docs....
+some headers need adjusting still. 
+--- 
+gtksourceview2-2.10.5 depends on: 
+gobject-introspection libglib2.0-doc libgtk2.0-doc gnome-common 
+gtk-doc-tools
 
 Gentoo fixed building with gcc-14
 https://gitweb.gentoo.org/repo/gentoo.git/diff/?id=4f79cdcc9f9f1d131994a0764d0dc3e1d9a5fbad&id2=05481fab1748df6e85deb763b75843f52d96f7e9
