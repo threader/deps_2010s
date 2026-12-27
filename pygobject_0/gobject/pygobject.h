@@ -2,7 +2,7 @@
 #ifndef _PYGOBJECT_H_
 #define _PYGOBJECT_H_
 
-#include <Python.h>
+#include <python2.7/Python.h>
 
 #include <glib.h>
 #include <glib-object.h>
