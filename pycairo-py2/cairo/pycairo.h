@@ -32,7 +32,7 @@
 #ifndef _PYCAIRO_H_
 #define _PYCAIRO_H_
 
-#include <Python.h>
+#include <python2.7/Python.h>
 
 #include <cairo.h>
 
