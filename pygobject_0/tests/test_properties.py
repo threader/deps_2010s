@@ -14,8 +14,6 @@ from gobject.constants import \
      G_MININT, G_MAXINT, G_MAXUINT, G_MINLONG, G_MAXLONG, \
      G_MAXULONG
 
-from gi.repository import Gio
-
 if sys.version_info < (3, 0):
     TEST_UTF8 = "\xe2\x99\xa5"
     UNICODE_UTF8 = unicode(TEST_UTF8, 'UTF-8')
@@ -35,9 +33,6 @@ class PropertyObject(GObject):
         flags=PARAM_READWRITE|PARAM_CONSTRUCT_ONLY)
     uint64 = gobject.property(
         type=TYPE_UINT64, flags=PARAM_READWRITE|PARAM_CONSTRUCT)
-
-    enum = gobject.property(
-        type=Gio.SocketType, default=Gio.SocketType.STREAM)
 
 class TestProperties(unittest.TestCase):
     def testGetSet(self):
@@ -66,9 +61,8 @@ class TestProperties(unittest.TestCase):
                 self.failUnless(pspec.name in ['normal',
                                                'construct',
                                                'construct-only',
-                                               'uint64',
-                                               'enum'])
-            self.assertEqual(len(obj), 5)
+                                               'uint64'])
+            self.assertEqual(len(obj), 4)
 
     def testNormal(self):
         obj = new(PropertyObject, normal="123")
@@ -132,34 +126,6 @@ class TestProperties(unittest.TestCase):
         except OverflowError:
             (etype, ex) = sys.exc_info()[2:]
             self.fail(str(ex))
-
-    def testEnum(self):
-        obj = new(PropertyObject)
-        self.assertEqual(obj.props.enum, Gio.SocketType.STREAM)
-        self.assertEqual(obj.enum, Gio.SocketType.STREAM)
-        obj.enum = Gio.SocketType.DATAGRAM
-        self.assertEqual(obj.props.enum, Gio.SocketType.DATAGRAM)
-        self.assertEqual(obj.enum, Gio.SocketType.DATAGRAM)
-        obj.props.enum = Gio.SocketType.STREAM
-        self.assertEqual(obj.props.enum, Gio.SocketType.STREAM)
-        self.assertEqual(obj.enum, Gio.SocketType.STREAM)
-        obj.props.enum = 2
-        self.assertEqual(obj.props.enum, Gio.SocketType.DATAGRAM)
-        self.assertEqual(obj.enum, Gio.SocketType.DATAGRAM)
-        obj.enum = 1
-        self.assertEqual(obj.props.enum, Gio.SocketType.STREAM)
-        self.assertEqual(obj.enum, Gio.SocketType.STREAM)
-
-        self.assertRaises(TypeError, setattr, obj, 'enum', 'foo')
-        self.assertRaises(TypeError, setattr, obj, 'enum', object())
-
-        self.assertRaises(TypeError, gobject.property, type=Gio.SocketType)
-        self.assertRaises(TypeError, gobject.property, type=Gio.SocketType,
-                          default=Gio.SocketProtocol.TCP)
-        self.assertRaises(TypeError, gobject.property, type=Gio.SocketType,
-                          default=object())
-        self.assertRaises(TypeError, gobject.property, type=Gio.SocketType,
-                          default=1)
 
     def testRange(self):
         # kiwi code
@@ -304,6 +270,8 @@ class TestProperty(unittest.TestCase):
         # self.assertRaises(TypeError, gobject.property, type=bool, default=0)
         self.assertRaises(TypeError, gobject.property, type=bool, default='ciao mamma')
         self.assertRaises(TypeError, gobject.property, type=bool)
+        self.assertRaises(TypeError, gobject.property, type=GEnum)
+        self.assertRaises(TypeError, gobject.property, type=GEnum, default=0)
         self.assertRaises(TypeError, gobject.property, type=object, default=0)
         self.assertRaises(TypeError, gobject.property, type=complex)
         self.assertRaises(TypeError, gobject.property, flags=-10)

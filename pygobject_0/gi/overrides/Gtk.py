@@ -401,22 +401,16 @@ class MessageDialog(Gtk.MessageDialog, Dialog):
     def __init__(self,
                  parent=None,
                  flags=0,
-                 message_type=Gtk.MessageType.INFO,
+                 type=Gtk.MessageType.INFO,
                  buttons=Gtk.ButtonsType.NONE,
                  message_format=None,
                  **kwds):
 
         if message_format != None:
             kwds['text'] = message_format
-
-        if 'type' in kwds:
-            import warnings
-            warnings.warn("The use of the keyword type as a parameter of the Gtk.MessageDialog constructor has been depricated. Please use message_type instead.", DeprecationWarning)
-            message_type = kwds['type']
-
         Gtk.MessageDialog.__init__(self,
                                    _buttons_property=buttons,
-                                   message_type=message_type,
+                                   message_type=type,
                                    **kwds)
         Dialog.__init__(self, parent=parent, flags=flags)
 
@@ -625,18 +619,12 @@ class TextIter(Gtk.TextIter):
     def forward_search(self, string, flags, limit):
         success, match_start, match_end = super(TextIter, self).forward_search(string,
             flags, limit)
-        if success:
-            return (match_start, match_end)
-        else:
-            return None
+        return (match_start, match_end,)
 
     def backward_search(self, string, flags, limit):
         success, match_start, match_end = super(TextIter, self).backward_search(string,
             flags, limit)
-        if success:
-            return (match_start, match_end)
-        else:
-            return None
+        return (match_start, match_end,)
 
     def begins_tag(self, tag=None):
         return super(TextIter, self).begins_tag(tag)
